@@ -64,6 +64,8 @@
 		<Setter Property="Foreground" Value="{StaticResource _warningTextBrush}" />
 	</Style>
 
+	<Style TargetType="{x:Type ListViewItem}"></Style> <!-- needed for styles that are based on it -->
+
 	<Style x:Key="MSM2SuitsMenu_SuitLoadoutCombobox" TargetType="{x:Type ComboBoxItem}" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
 		<Setter Property="IsEnabled" Value="{Binding IsEnabled}" />
 	</Style>
