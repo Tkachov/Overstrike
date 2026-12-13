@@ -288,10 +288,6 @@ namespace DAT1.Sections.Generic {
 
 			var crc32 = CRC32.Hash(str, false);
 			var crc64 = CRC64.Hash(str);
-			if (str == "") { // TODO: should be fixed in the functions themselves?
-				crc32 = 0;
-				crc64 = 0;
-			}
 
 			w.Write((uint)byteLength);
 			w.Write(crc32);

@@ -8,6 +8,9 @@ using System.Text;
 namespace DAT1 {
 	public class CRC64 {
 		public static ulong Hash(string data, bool normalize = true) {
+			if (data.Length == 0)
+				return 0;
+
 			if (normalize)
 				data = Utils.Normalize(data);
 

@@ -8,6 +8,9 @@ using System.Text;
 namespace DAT1 {
 	public class CRC32 {
 		public static uint Hash(string data, bool normalize = true) {
+			if (data.Length == 0)
+				return 0;
+
 			if (normalize)
 				data = Utils.Normalize(data);
 
