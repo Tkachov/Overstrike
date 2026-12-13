@@ -468,7 +468,7 @@ namespace DAT1.Sections.Generic {
 				case NodeType.INT16: w.Write((short)node); break;
 				case NodeType.INT32: w.Write((int)node); break;
 				case NodeType.FLOAT: w.Write((float)node); break;
-				case NodeType.STRING: SerializeString(w, node); break;
+				case NodeType.STRING: SerializeString(w, (string)node); break;
 				case NodeType.OBJECT: SerializeObject(w, (JObject)node); break;
 				case NodeType.BOOLEAN: w.Write((bool)node); break; // (byte)((bool)node == true ? 1 : 0)); break;
 				case NodeType.INSTANCE_ID: w.Write((ulong)node); break;
@@ -484,15 +484,12 @@ namespace DAT1.Sections.Generic {
 			}
 		}
 
-		private void SerializeString(BinaryWriter w, JToken node)
+		private void SerializeString(BinaryWriter w, string str)
 		{
-			var str = (string)node;
 			var bts = Encoding.ASCII.GetBytes(str);
-			// MSMR expects zero hashes when a skill chain has no prerequisite.
-			bool emptyPrerequisite = str.Length == 0 && node.Parent is JProperty { Name: "UnlockedBy" };
 			w.Write((uint)bts.Length);
-			w.Write(emptyPrerequisite ? 0u : CRC32.Hash(str, false));
-			w.Write(emptyPrerequisite ? 0UL : CRC64.Hash(str));
+			w.Write(CRC32.Hash(str, false));
+			w.Write(CRC64.Hash(str));
 			w.Write(bts);
 			w.Write((byte)0);
 			Pad(w, 4);
