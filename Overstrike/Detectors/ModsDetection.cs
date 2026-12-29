@@ -110,7 +110,7 @@ namespace Overstrike.Detectors {
 	}
 
 	internal class ModsDetectionCached: ModsDetection {
-		private const string CURRENT_CACHE_FORMAT = "2"; // 2: added SCRIPT_MM (previously cached as file with no mods)
+		private const string CURRENT_CACHE_FORMAT = "1";
 		private Dictionary<string, CacheEntry> _cache = new();
 
 		public ModsDetectionCached(): base() {}
@@ -161,16 +161,7 @@ namespace Overstrike.Detectors {
 		}
 
 		internal static bool CacheFileExists() {
-			var path = GetCacheFilePath();
-			if (!File.Exists(path)) return false;
-
-			try {
-				// outdated cache wouldn't be loaded, so it shouldn't be preferred over the actual detection
-				var json = JObject.Parse(File.ReadAllText(path));
-				return CacheFormatsCompatible((string?)json["format"], CURRENT_CACHE_FORMAT);
-			} catch {}
-
-			return false;
+			return File.Exists(GetCacheFilePath());
 		}
 
 		private static bool CacheFormatsCompatible(string fileFormat, string codeFormat) {
