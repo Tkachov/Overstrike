@@ -53,6 +53,7 @@ namespace Overstrike.Detectors {
 					if (g != null && g.Trim() != "") {
 						if (g == GameMSM2.ID) type = ModEntry.ModType.SCRIPT_MSM2;
 						else if (g == GameMSMR.ID) type = ModEntry.ModType.SCRIPT_MSMR;
+						else if (g == GameMM.ID) type = ModEntry.ModType.SCRIPT_MM;
 					}
 				}
 

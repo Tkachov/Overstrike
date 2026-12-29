@@ -30,7 +30,7 @@ namespace Overstrike.Games {
 		}
 
 		public override bool IsCompatible(ModEntry mod) {
-			return (mod.Type == ModEntry.ModType.MMPC || mod.Type == ModEntry.ModType.SUIT_MM || mod.Type == ModEntry.ModType.SUIT_MM_V2 || mod.Type == ModEntry.ModType.STAGE_MM || mod.Type == ModEntry.ModType.SUITS_MENU || mod.Type == ModEntry.ModType.MODULAR_MM);
+			return (mod.Type == ModEntry.ModType.MMPC || mod.Type == ModEntry.ModType.SUIT_MM || mod.Type == ModEntry.ModType.SUIT_MM_V2 || mod.Type == ModEntry.ModType.STAGE_MM || mod.Type == ModEntry.ModType.SUITS_MENU || mod.Type == ModEntry.ModType.MODULAR_MM || mod.Type == ModEntry.ModType.SCRIPT_MM);
 		}
 
 		public override MetaInstallerBase GetMetaInstaller(string gamePath, AppSettings settings, Profile profile) {
@@ -50,6 +50,6 @@ namespace Overstrike.Games {
 		public override string BannerLogoRightResourceKey => "banner_mm_logo2.png";
 
 		public override bool HasSuitsSettingsSection => true;
-		public override bool HasScriptsSettingsSection => false;
+		public override bool HasScriptsSettingsSection => true;
 	}
 }

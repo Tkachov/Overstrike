@@ -39,6 +39,7 @@ namespace Overstrike.Data {
 			MODULAR_MSM2,
 			SCRIPT_SUPPORT,
 			SCRIPT_MSMR,
+			SCRIPT_MM,
 			SCRIPT_MSM2,
 			SUIT2_MSM2,
 			SUIT_STYLE_MSM2,
@@ -167,6 +168,7 @@ namespace Overstrike.Data {
 					return badge_modular;
 
 				case ModType.SCRIPT_MSMR:
+				case ModType.SCRIPT_MM:
 				case ModType.SCRIPT_MSM2:
 					return badge_script;
 
@@ -228,7 +230,7 @@ namespace Overstrike.Data {
 		}
 
 		public static bool IsTypeFamilyScript(ModType type) {
-			return (type == ModType.SCRIPT_MSMR || type == ModType.SCRIPT_MSM2);
+			return (type == ModType.SCRIPT_MSMR || type == ModType.SCRIPT_MM || type == ModType.SCRIPT_MSM2);
 		}
 	}
 
