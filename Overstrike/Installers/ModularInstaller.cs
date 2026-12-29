@@ -134,7 +134,7 @@ namespace Overstrike.Installers {
 					return (innerModType == ModEntry.ModType.SUIT_MSMR || innerModType == ModEntry.ModType.STAGE_MSMR || innerModType == ModEntry.ModType.SCRIPT_MSMR);
 
 				case ModEntry.ModType.MODULAR_MM:
-					return (innerModType == ModEntry.ModType.SUIT_MM || innerModType == ModEntry.ModType.SUIT_MM_V2 || innerModType == ModEntry.ModType.STAGE_MM);
+					return (innerModType == ModEntry.ModType.SUIT_MM || innerModType == ModEntry.ModType.SUIT_MM_V2 || innerModType == ModEntry.ModType.STAGE_MM || innerModType == ModEntry.ModType.SCRIPT_MM);
 
 				case ModEntry.ModType.MODULAR_RCRA:
 					return (innerModType == ModEntry.ModType.STAGE_RCRA || innerModType == ModEntry.ModType.STAGE_RCRA_V2);

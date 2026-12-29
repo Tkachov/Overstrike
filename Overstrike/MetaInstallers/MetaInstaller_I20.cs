@@ -123,6 +123,7 @@ namespace Overstrike.MetaInstallers {
 					return new ScriptSupportInstaller(_gamePath);
 
 				case ModEntry.ModType.SCRIPT_MSMR:
+				case ModEntry.ModType.SCRIPT_MM:
 					return new ScriptInstaller(_gamePath);
 
 				default:
